@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aftertone — Ultra-light offline voice dictation for macOS &amp; Android</title>
+  <meta name="description" content="Speak in any app, keep every word local. An 8.2 MB native macOS dictation app and 9.3 MB Android floating bubble powered by Blood + WebAssembly, dynamic notch UI, and pinned on-device speech &amp; translation models.">
+  <meta name="theme-color" content="#0d1711">
+  <meta property="og:title" content="Aftertone — Speak in any app. Keep every word local.">
+  <meta property="og:description" content="8.2 MB native macOS app with Dynamic Notch, 9.3 MB Android bubble, 33 MB idle RAM, instant cleanup, and 102-language offline translation.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://zahintapadar.github.io/aftertone/assets/app-icon.png">
+  <meta property="og:url" content="https://zahintapadar.github.io/aftertone/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-veil"></div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-shell">
+      <a class="brand" href="#top" aria-label="Aftertone home">
+        <img src="assets/apple-touch-icon.png" width="30" height="30" alt="" class="brand-icon">
+        <span class="brand-name">Aftertone</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#cleanup">Cleanup</a>
+        <a href="#models">Models</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-ghost" href="https://github.com/ZahinTapadar/aftertone/releases/tag/v0.6.0" target="_blank" rel="noopener">Releases</a>
+        <a class="btn btn-primary btn-sm" href="#download">Download</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#features">Features</a>
+      <a href="#cleanup">Cleanup</a>
+      <a href="#models">Models</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/ZahinTapadar/aftertone/releases/tag/v0.6.0" target="_blank" rel="noopener">Releases</a>
+      <a class="btn btn-primary btn-block" href="#download">Download Aftertone</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-copy reveal">
+          <a class="eyebrow-pill" href="https://github.com/ZahinTapadar/aftertone/releases/tag/v0.6.0" target="_blank" rel="noopener">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>macOS 0.6.0 &amp; Android 0.5.0</span>
+            <span class="pill-sep" aria-hidden="true">·</span>
+            <span class="pill-accent">100% offline</span>
+          </a>
+
+          <h1 class="hero-title">
+            Speak in any app.<br>
+            <span class="gradient-lime">Keep every word local.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            An <strong>8.2&nbsp;MB</strong> native macOS dictation app and <strong>9.3&nbsp;MB</strong> Android bubble.
+            Powered by a Blood + WebAssembly core, dynamic notch feedback, and on-device models you choose yourself.
+          </p>
+
+          <div class="hero-ctas">
+            <a class="btn btn-primary btn-lg" id="heroMacCta" href="https://github.com/ZahinTapadar/aftertone/releases/download/v0.6.0/Aftertone-0.6.0-macOS-arm64.dmg">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3Z"/></svg>
+              <span>Download for Mac</span>
+              <span class="btn-meta">4.3 MB</span>
+            </a>
+            <a class="btn btn-secondary btn-lg" id="heroAndroidCta" href="https://github.com/ZahinTapadar/aftertone/releases/download/v0.6.0/Aftertone-0.5.0-Android-arm64.apk">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18h3"/></svg>
+              <span>Android APK</span>
+              <span class="btn-meta">9.3 MB</span>
+            </a>
+          </div>
+
+          <p class="hero-footnote">
+            Apple Silicon · macOS 15+ · Android 13+ ARM64 · No account · Zero telemetry
+          </p>
+        </div>
+
+        <!-- Interactive MacBook Notch Simulator -->
+        <div class="stage-wrap reveal reveal-delay-1">
+          <div class="mac-stage" id="macStage">
+            <div class="mac-bezel">
+              <div class="mac-screen">
+                <!-- Menu bar -->
+                <div class="mac-menubar" aria-hidden="true">
+                  <div class="mb-left">
+                    <span class="mb-apple"></span>
+                    <span class="mb-bold">Notes</span>
+                    <span>File</span>
+                    <span>Edit</span>
+                    <span>Format</span>
+                  </div>
+                  <div class="mb-right">
+                    <span class="mb-at" title="Aftertone menu bar item">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><rect x="3" y="9.5" width="2.4" height="5" rx="1.2"/><rect x="7.4" y="6" width="2.4" height="12" rx="1.2"/><rect x="11.8" y="3.5" width="2.4" height="17" rx="1.2"/><rect x="16.2" y="7.5" width="2.4" height="9" rx="1.2"/><rect x="20" y="10" width="2" height="4" rx="1"/></svg>
+                    </span>
+                    <span class="mb-clock">9:41 AM</span>
+                  </div>
+                </div>
+
+                <!-- Dynamic Notch -->
+                <div class="notch-anchor">
+                  <div class="dynamic-notch" id="dynamicNotch" data-state="speaking" role="status" aria-live="polite">
+                    <div class="notch-compact-row">
+                      <div class="notch-wing notch-wing-left">
+                        <span class="notch-dot" id="notchIndicator"></span>
+                        <span class="notch-spinner" aria-hidden="true"></span>
+                        <svg class="notch-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 9.8 17.5 19.2 7"/></svg>
+                      </div>
+                      <div class="notch-camera" aria-hidden="true">
+                        <span class="cam-lens"></span>
+                      </div>
+                      <div class="notch-wing notch-wing-right">
+                        <div class="notch-bars" aria-hidden="true">
+                          <span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                        <div class="notch-dots" aria-hidden="true">
+                          <span></span><span></span><span></span>
+                        </div>
+                        <span class="notch-tag" id="notchTag">LIVE</span>
+                      </div>
+                    </div>
+                    <div class="notch-drawer">
+                      <span class="notch-status" id="notchStatusText">Inserted &amp; Copied</span>
+                      <span class="notch-meta" id="notchMetaText">Right ⌥ · 100% local</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Simulated app window -->
+                <div class="mock-window">
+                  <div class="mock-titlebar">
+                    <span class="tl tl-r"></span><span class="tl tl-y"></span><span class="tl tl-g"></span>
+                    <span class="mock-title">Product launch draft</span>
+                    <span class="mock-badge" id="mockModeBadge">Instant cleanup · Local</span>
+                  </div>
+                  <div class="mock-editor">
+                    <div class="mock-line mock-line-muted">TO: Product team</div>
+                    <div class="mock-transcript-wrap">
+                      <span class="mock-spoken-label" id="mockStageLabel">Speaking into Notes</span>
+                      <p class="mock-transcript" id="mockTranscript">
+                        “Um, send it to John, no sorry, Mike, on Tuesday morning.”
+                      </p>
+                      <span class="mock-caret" aria-hidden="true"></span>
+                    </div>
+                    <div class="mock-status-row">
+                      <span class="chip chip-lime" id="mockResultChip">Ready · Right ⌥ to dictate</span>
+                      <span class="chip chip-ghost" id="mockEngineChip">TinyASR · 34 MB · 33 MB idle RAM</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive controls under stage -->
+            <div class="stage-controls">
+              <div class="state-pills" role="tablist" aria-label="Simulate notch state">
+                <button class="state-pill" type="button" data-notch-state="idle">Idle</button>
+                <button class="state-pill" type="button" data-notch-state="listening">Quiet</button>
+                <button class="state-pill is-active" type="button" data-notch-state="speaking">Speaking</button>
+                <button class="state-pill" type="button" data-notch-state="transcribing">Cleaning</button>
+                <button class="state-pill" type="button" data-notch-state="translating">Translating</button>
+                <button class="state-pill" type="button" data-notch-state="success">Inserted</button>
+              </div>
+              <button class="btn btn-secondary btn-sm" id="playDemoBtn" type="button">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M7 4.8v14.4a1 1 0 0 0 1.52.85l11.2-7.2a1 1 0 0 0 0-1.7L8.52 3.95A1 1 0 0 0 7 4.8Z"/></svg>
+                <span>Play live demo</span>
+              </button>
+            </div>
+            <p class="stage-hint">Try tapping any state above, or press <kbd>Right ⌥</kbd> on your keyboard to cycle live dictation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metrics Strip -->
+    <section class="metrics-strip" aria-label="Measured footprint">
+      <div class="container">
+        <div class="metrics-grid reveal">
+          <div class="metric-cell">
+            <span class="metric-value">8.2<small>MB</small></span>
+            <span class="metric-label">macOS app bundle</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-value">33<small>MB</small></span>
+            <span class="metric-label">Idle RAM footprint</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-value">196<small>KB</small></span>
+            <span class="metric-label">Blood + WASM core</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-value">0.0<small>%</small></span>
+            <span class="metric-label">Idle CPU usage</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-value">102</span>
+            <span class="metric-label">Offline translation langs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Crafted for speed</span>
+          <h2>Feels built into your hardware.<br>Runs with almost zero overhead.</h2>
+          <p>Every interaction is native—Objective-C/AppKit on macOS, pure Android views on mobile, and zero Electron wrappers anywhere.</p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Card 1: Dynamic Notch -->
+          <article class="bento-card bento-wide reveal">
+            <div class="bento-top">
+              <span class="tag tag-lime">macOS</span>
+              <h3>Hugs your exact MacBook notch.</h3>
+              <p>An overscan click-through overlay anchored directly to your display’s camera cutout. Static dots stay calm during silence; five lime bars respond the moment you speak.</p>
+            </div>
+            <div class="notch-showcase">
+              <div class="mini-bezel">
+                <div class="mini-notch-pill">
+                  <span class="mini-dot"></span>
+                  <span class="mini-cam"></span>
+                  <span class="mini-bars"><i></i><i></i><i></i><i></i><i></i></span>
+                </div>
+                <div class="mini-labels">
+                  <span>top R 6 → 15 pt</span>
+                  <span>kCGScreenSaverWindowLevel</span>
+                  <span>bot R 14 → 20 pt</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Live-focus auto-paste -->
+          <article class="bento-card reveal reveal-delay-1">
+            <div class="bento-top">
+              <span class="tag tag-sky">Smart paste</span>
+              <h3>Pastes where you finish, not where you started.</h3>
+              <p>Switch windows or text fields mid-dictation—Aftertone inserts into your live active cursor without dragging focus back. Password fields are always blocked.</p>
+            </div>
+            <div class="focus-flow" aria-hidden="true">
+              <div class="focus-win">
+                <span class="fw-dot"></span>
+                <span>Window A · Start</span>
+              </div>
+              <div class="focus-arrow">→</div>
+              <div class="focus-win is-target">
+                <span class="fw-dot fw-lime"></span>
+                <span>Window B · Pasted</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Solo modifier hotkey -->
+          <article class="bento-card reveal">
+            <div class="bento-top">
+              <span class="tag tag-lilac">Global hotkey</span>
+              <h3>Pick any solo modifier key.</h3>
+              <p>Use Left or Right Option, Control, Command, Shift, fn, or any custom chord. Switch freely between tap-to-toggle and hold-to-talk. Press <kbd>Esc</kbd> anytime to cancel.</p>
+            </div>
+            <div class="hotkey-lab">
+              <div class="keycap-row" role="group" aria-label="Choose hotkey preset">
+                <button class="keycap" type="button" data-key="Left ⌥">Left ⌥</button>
+                <button class="keycap is-selected" type="button" data-key="Right ⌥">Right ⌥</button>
+                <button class="keycap" type="button" data-key="Right ⌃">Right ⌃</button>
+                <button class="keycap" type="button" data-key="Right ⌘">Right ⌘</button>
+                <button class="keycap" type="button" data-key="fn">fn</button>
+                <button class="keycap" type="button" data-key="⌥ Space">⌥ Space</button>
+              </div>
+              <div class="hotkey-mode-row">
+                <span class="hk-summary" id="hkSummary">Right ⌥ · Tap to toggle</span>
+                <div class="seg-toggle" role="group" aria-label="Hotkey mode">
+                  <button type="button" class="seg-btn is-active" data-hk-mode="Tap to toggle">Tap</button>
+                  <button type="button" class="seg-btn" data-hk-mode="Hold to talk">Hold</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: Android movable bubble -->
+          <article class="bento-card bento-wide reveal reveal-delay-1">
+            <div class="bento-top">
+              <span class="tag tag-coral">Android</span>
+              <h3>A floating bubble that stays out of your way.</h3>
+              <p>On Android 13+, Aftertone appears only when you focus a text field. Drag the bubble anywhere—your position is saved automatically. Tap to dictate, hold to cancel.</p>
+            </div>
+            <div class="phone-sandbox" id="phoneSandbox">
+              <div class="phone-mock-lines">
+                <span class="pm-title">Drag the bubble</span>
+                <span class="pm-line"></span>
+                <span class="pm-line short"></span>
+              </div>
+              <button class="android-bubble" id="draggableBubble" type="button" aria-label="Draggable Android dictation bubble demo">
+                <span class="ab-bars"><i></i><i></i><i></i></span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 5: Menu bar native -->
+          <article class="bento-card reveal">
+            <div class="bento-top">
+              <span class="tag tag-ghost">Menu bar</span>
+              <h3>Close the window. Keep dictating.</h3>
+              <p>Aftertone lives quietly in your macOS menu bar with Launch at Login, sound cues, and an optional Auto-Copy toggle so your clipboard behaves exactly how you like.</p>
+            </div>
+            <div class="mini-menu-card" aria-hidden="true">
+              <div class="mmc-row"><span>Toggle Dictation</span><kbd>Right ⌥</kbd></div>
+              <div class="mmc-row"><span>Show Notch Overlay</span><span class="mmc-on">✓</span></div>
+              <div class="mmc-row"><span>Auto-Copy Transcript</span><span class="mmc-on">✓</span></div>
+              <div class="mmc-row"><span>Sound Cues</span><span class="mmc-on">✓</span></div>
+              <div class="mmc-row"><span>Launch at Login</span><span class="mmc-off">Off</span></div>
+            </div>
+          </article>
+
+          <!-- Card 6: Journal, Dictionary & Activity -->
+          <article class="bento-card bento-span2 reveal reveal-delay-1">
+            <div class="bento-top">
+              <span class="tag tag-lime">Local memory</span>
+              <h3>Journal, personal dictionary, and honest activity.</h3>
+              <p>Keep dictations for 7, 30, 90 days, or forever—all stored locally on your device. Teach custom names and acronyms once, and track real speaking streaks calculated from retained history.</p>
+            </div>
+            <div class="activity-preview">
+              <div class="act-bars" aria-hidden="true">
+                <div class="act-col"><i style="--h:32%"></i><span>M</span></div>
+                <div class="act-col"><i style="--h:56%"></i><span>T</span></div>
+                <div class="act-col"><i style="--h:44%"></i><span>W</span></div>
+                <div class="act-col"><i style="--h:78%"></i><span>T</span></div>
+                <div class="act-col"><i style="--h:62%"></i><span>F</span></div>
+                <div class="act-col"><i style="--h:92%" class="is-today"></i><span>S</span></div>
+                <div class="act-col"><i style="--h:48%"></i><span>S</span></div>
+              </div>
+              <div class="retention-pills" role="group" aria-label="Preview retention option">
+                <button type="button" class="ret-pill" data-ret="7 days">7 days</button>
+                <button type="button" class="ret-pill is-active" data-ret="30 days">30 days</button>
+                <button type="button" class="ret-pill" data-ret="90 days">90 days</button>
+                <button type="button" class="ret-pill" data-ret="Forever">Forever</button>
+              </div>
+              <p class="ret-note" id="retNote">Entries older than 30 days are automatically pruned on launch.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Cleanup & Translation Playground -->
+    <section class="section section-tinted" id="cleanup">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Zero-hallucination engine</span>
+          <h2>Messy speech in.<br>Clean writing out.</h2>
+          <p>Instant deterministic English cleanup runs directly inside our 196 KB Blood + WebAssembly core with no extra model download. Add <strong>Hy-MT3 1.8B</strong> for offline spoken translation across 102 languages.</p>
+        </div>
+
+        <div class="playground reveal">
+          <div class="pg-toolbar">
+            <div class="pg-presets" id="cleanupPresets" role="tablist" aria-label="Cleanup examples">
+              <button type="button" class="pg-pill is-active" data-preset="backtrack">Self-correction</button>
+              <button type="button" class="pg-pill" data-preset="fillers">Fillers &amp; repeats</button>
+              <button type="button" class="pg-pill" data-preset="commands">Spoken commands</button>
+              <button type="button" class="pg-pill" data-preset="format">Email &amp; date</button>
+              <button type="button" class="pg-pill" data-preset="question">Keep questions</button>
+              <button type="button" class="pg-pill" data-preset="fr">→ French</button>
+              <button type="button" class="pg-pill" data-preset="bn">→ Bengali</button>
+            </div>
+            <button class="pg-mode-btn" id="cleanupToggle" type="button" aria-pressed="true">
+              <span class="toggle-dot"></span>
+              <span id="cleanupToggleLabel">Cleanup: Instant</span>
+            </button>
+          </div>
+
+          <div class="pg-panes">
+            <div class="pg-pane">
+              <div class="pg-pane-head">
+                <span>Raw spoken transcript</span>
+                <span class="pg-badge">Input</span>
+              </div>
+              <p class="pg-text pg-raw" id="pgRaw"></p>
+            </div>
+            <div class="pg-arrow" aria-hidden="true">→</div>
+            <div class="pg-pane pg-pane-out">
+              <div class="pg-pane-head">
+                <span id="pgOutLabel">Aftertone output</span>
+                <span class="pg-badge pg-badge-lime" id="pgEngineBadge">Blood WASM · Instant</span>
+              </div>
+              <p class="pg-text pg-clean" id="pgClean"></p>
+              <div class="pg-changes" id="pgChanges"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Model Library -->
+    <section class="section" id="models">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Model library</span>
+          <h2>Download only the brains you need.</h2>
+          <p>Nothing bulky ships inside the installer. Every pack is pinned by upstream revision and verified with SHA-256 before activation. TinyASR stays neatly grouped in a searchable language-pack picker.</p>
+        </div>
+
+        <div class="models-toolbar reveal">
+          <div class="filter-tabs" role="tablist" aria-label="Filter models">
+            <button type="button" class="filter-tab is-active" data-filter="all">All models</button>
+            <button type="button" class="filter-tab" data-filter="speech">Speech (ASR)</button>
+            <button type="button" class="filter-tab" data-filter="translation">Translation</button>
+          </div>
+          <span class="catalog-summary" id="catalogSummary">42 verified packs · Pinned SHA-256</span>
+        </div>
+
+        <div class="model-grid" id="modelGrid">
+          <!-- Hydrated from assets/catalog-data.json by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture & Footprint Comparison -->
+    <section class="section section-tinted" id="architecture">
+      <div class="container">
+        <div class="arch-layout">
+          <div class="arch-copy reveal">
+            <span class="section-kicker">Engineering</span>
+            <h2>Built like systems software,<br>not a wrapped browser tab.</h2>
+            <p>Aftertone splits deterministic text logic into a tiny zero-import <strong>Blood + WebAssembly</strong> core and lazily <code>dlopen()</code>s only the ARM64 inference engine you actually use.</p>
+
+            <ul class="arch-list">
+              <li>
+                <span class="arch-bullet"></span>
+                <div>
+                  <strong>Blood + WASM core (196 KB)</strong>
+                  <span>Instant English cleanup, spoken translation command parsing, dictionary replacements, and 7-day activity stats. Zero host imports.</span>
+                </div>
+              </li>
+              <li>
+                <span class="arch-bullet"></span>
+                <div>
+                  <strong>5 lazy native engines (6.1 MB total)</strong>
+                  <span><code>libfvad</code> (52 KB), <code>tiny</code> (844 KB), <code>parakeet</code> (856 KB), <code>translation</code> (956 KB), and <code>llama</code> (3.4 MB) loaded on demand.</span>
+                </div>
+              </li>
+              <li>
+                <span class="arch-bullet"></span>
+                <div>
+                  <strong>Direct CoreAudio + Accessibility</strong>
+                  <span>Native 16 kHz capture, 20 ms voice activity detection, verified AX insertion, and clipboard-preserving <code>Cmd+V</code> fallback.</span>
+                </div>
+              </li>
+              <li>
+                <span class="arch-bullet"></span>
+                <div>
+                  <strong>Audio stays in RAM</strong>
+                  <span>No recordings saved to disk. No cloud endpoints. Models, history, and dictionary live privately in local app storage.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="arch-visual reveal reveal-delay-1">
+            <div class="bench-card">
+              <div class="bench-head">
+                <h3>Footprint reality check</h3>
+                <span class="bench-sub">Measured vs typical Electron wrappers</span>
+              </div>
+
+              <div class="bench-group">
+                <div class="bench-label-row">
+                  <span>App bundle size</span>
+                  <span class="bench-note">lower is better</span>
+                </div>
+                <div class="bar-row">
+                  <span class="bar-name">Aftertone macOS</span>
+                  <div class="bar-track"><div class="bar-fill bar-lime" style="--w:4%"></div></div>
+                  <span class="bar-val">8.2 MB</span>
+                </div>
+                <div class="bar-row">
+                  <span class="bar-name">Aftertone Android</span>
+                  <div class="bar-track"><div class="bar-fill bar-sky" style="--w:5%"></div></div>
+                  <span class="bar-val">9.3 MB</span>
+                </div>
+                <div class="bar-row">
+                  <span class="bar-name">Typical Electron app</span>
+                  <div class="bar-track"><div class="bar-fill bar-muted" style="--w:95%"></div></div>
+                  <span class="bar-val">~180–350 MB</span>
+                </div>
+              </div>
+
+              <div class="bench-group">
+                <div class="bench-label-row">
+                  <span>Idle memory (RAM)</span>
+                  <span class="bench-note">phys_footprint</span>
+                </div>
+                <div class="bar-row">
+                  <span class="bar-name">Aftertone idle</span>
+                  <div class="bar-track"><div class="bar-fill bar-lime" style="--w:10%"></div></div>
+                  <span class="bar-val">33 MB</span>
+                </div>
+                <div class="bar-row">
+                  <span class="bar-name">Aftertone active*</span>
+                  <div class="bar-track"><div class="bar-fill bar-lilac" style="--w:34%"></div></div>
+                  <span class="bar-val">124 MB</span>
+                </div>
+                <div class="bar-row">
+                  <span class="bar-name">Typical Electron app</span>
+                  <div class="bar-track"><div class="bar-fill bar-muted" style="--w:92%"></div></div>
+                  <span class="bar-val">~250–450 MB</span>
+                </div>
+              </div>
+
+              <p class="bench-foot">*Measured on a 16 GB Apple Silicon Mac with <code>tiny-en-es-it-pt</code> + translation loaded. Electron ranges are typical desktop wrapper footprints excluding model weights.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Center -->
+    <section class="section" id="download">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Download</span>
+          <h2>Ready in under ten seconds.</h2>
+          <p>Direct, free downloads hosted on GitHub Releases with verifiable SHA-256 checksums. No sign-up, no subscription, no license key.</p>
+        </div>
+
+        <div class="download-grid">
+          <!-- macOS Card -->
+          <article class="dl-card is-recommended reveal" id="dlMacCard">
+            <div class="dl-top">
+              <div class="dl-title-wrap">
+                <div class="dl-icon">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3Z"/></svg>
+                </div>
+                <div>
+                  <h3>macOS</h3>
+                  <span class="dl-ver">v0.6.0 · Apple Silicon (arm64) · macOS 15+</span>
+                </div>
+              </div>
+              <span class="rec-badge" id="macRecBadge">Recommended</span>
+            </div>
+
+            <ul class="dl-specs">
+              <li>Dynamic Notch overlay &amp; menu bar mode</li>
+              <li>Solo modifier hotkeys (Right ⌥, Left ⌃, fn…)</li>
+              <li>Live-focus auto-paste with clipboard preservation</li>
+              <li>4.3 MB DMG · 8.2 MB installed · ~33 MB idle RAM</li>
+            </ul>
+
+            <div class="dl-actions">
+              <a class="btn btn-primary btn-block" href="https://github.com/ZahinTapadar/aftertone/releases/download/v0.6.0/Aftertone-0.6.0-macOS-arm64.dmg">
+                <span>Download .dmg</span>
+                <span class="btn-meta">4.3 MB</span>
+              </a>
+              <a class="btn btn-secondary btn-block" href="https://github.com/ZahinTapadar/aftertone/releases/download/v0.6.0/Aftertone-0.6.0-macOS-arm64.zip">
+                <span>Download .zip</span>
+                <span class="btn-meta">4.1 MB</span>
+              </a>
+            </div>
+
+            <div class="sha-row">
+              <span class="sha-label">DMG SHA-256</span>
+              <code class="sha-code" id="shaMac">557d12570d87764b89865dc065ff382fcaf3a772cbb229ee039b09998c43e77f</code>
+              <button class="copy-btn" type="button" data-copy="557d12570d87764b89865dc065ff382fcaf3a772cbb229ee039b09998c43e77f" aria-label="Copy macOS DMG SHA-256">Copy</button>
+            </div>
+
+            <details class="install-note">
+              <summary>First-launch Gatekeeper note (ad-hoc signed)</summary>
+              <p>Because this open build is ad-hoc signed rather than notarized with a paid Apple Developer ID, macOS may prompt on first launch. Drag <strong>Aftertone.app</strong> into <strong>Applications</strong>, then either right-click → <strong>Open</strong>, or run:</p>
+              <div class="cmd-box">
+                <code>xattr -dr com.apple.quarantine /Applications/Aftertone.app</code>
+                <button class="copy-btn" type="button" data-copy="xattr -dr com.apple.quarantine /Applications/Aftertone.app" aria-label="Copy terminal command">Copy</button>
+              </div>
+              <p>Then grant <strong>Microphone</strong> and <strong>Accessibility</strong> once inside System Settings to enable auto-paste.</p>
+            </details>
+          </article>
+
+          <!-- Android Card -->
+          <article class="dl-card reveal reveal-delay-1" id="dlAndroidCard">
+            <div class="dl-top">
+              <div class="dl-title-wrap">
+                <div class="dl-icon dl-icon-android">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18h3"/><path d="M9.5 6.5h5"/></svg>
+                </div>
+                <div>
+                  <h3>Android</h3>
+                  <span class="dl-ver">v0.5.0 · ARM64 · Android 13 or later</span>
+                </div>
+              </div>
+              <span class="rec-badge" id="androidRecBadge" hidden>Recommended</span>
+            </div>
+
+            <ul class="dl-specs">
+              <li>Movable floating dictation bubble over any text field</li>
+              <li>2D reactive indicator with libfvad voice detection</li>
+              <li>Local Journal, dictionary, streaks &amp; 7-day chart</li>
+              <li>9.3 MB APK · models download only when selected</li>
+            </ul>
+
+            <div class="dl-actions">
+              <a class="btn btn-primary btn-block" href="https://github.com/ZahinTapadar/aftertone/releases/download/v0.6.0/Aftertone-0.5.0-Android-arm64.apk">
+                <span>Download .apk</span>
+                <span class="btn-meta">9.3 MB</span>
+              </a>
+              <a class="btn btn-secondary btn-block" href="SHA256SUMS.txt" target="_blank" rel="noopener">
+                <span>View SHA256SUMS.txt</span>
+              </a>
+            </div>
+
+            <div class="sha-row">
+              <span class="sha-label">APK SHA-256</span>
+              <code class="sha-code" id="shaAndroid">4de9b28ee86cda86655ffc59b0ff07491d8a4bec54871a954c336e308bbf86f5</code>
+              <button class="copy-btn" type="button" data-copy="4de9b28ee86cda86655ffc59b0ff07491d8a4bec54871a954c336e308bbf86f5" aria-label="Copy Android APK SHA-256">Copy</button>
+            </div>
+
+            <details class="install-note">
+              <summary>Sideload &amp; Accessibility setup</summary>
+              <p>Install the APK on any 64-bit ARM phone running Android 13+. Open <strong>Aftertone → Get started</strong>, allow Microphone access, and toggle <strong>Aftertone dictation bubble</strong> in Android Accessibility settings. Pick a speech model from <strong>Models</strong> and tap <strong>Use model</strong>.</p>
+            </details>
+          </article>
+        </div>
+
+        <p class="checksum-bar reveal">
+          All release assets: <a href="https://github.com/ZahinTapadar/aftertone/releases/tag/v0.6.0" target="_blank" rel="noopener">github.com/ZahinTapadar/aftertone/releases/tag/v0.6.0</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-tinted" id="faq">
+      <div class="container container-narrow">
+        <div class="section-head reveal">
+          <span class="section-kicker">FAQ</span>
+          <h2>Straight answers.</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <details class="faq-item">
+            <summary>Does Aftertone ever send my audio or text to the cloud?</summary>
+            <div class="faq-body">
+              <p>No. Audio is processed strictly in memory on your device and never leaves your Mac or phone. There is no account, no analytics SDK, no telemetry, and no backend server. Internet access is used only when you explicitly click Download on a model pack.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>How is the app only 8.2 MB when AI speech models are huge?</summary>
+            <div class="faq-body">
+              <p>Aftertone bundles zero model weights inside the installer. The macOS app is pure native Objective-C/AppKit (656 KB), a 196 KB Blood + WebAssembly core, and 5 stripped native inference libraries (~6.1 MB total). Once installed, you download only the exact model you want—starting at just 34 MB for Telegram TinyASR.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>How does offline translation work?</summary>
+            <div class="faq-body">
+              <p>Install the optional <strong>Hy-MT3 1.8B</strong> pack (1.03 GB, Apache 2.0) from Models. Then dictate normally and finish with a spoken command like <em>“translate this to French”</em> or <em>“translate this to Bengali.”</em> Aftertone strips the command words and translates the preceding dictation across 102 languages completely offline.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>What happens if I switch windows while dictating on Mac?</summary>
+            <div class="faq-body">
+              <p>Aftertone targets the window and text field that are active when you <em>finish</em> dictating. It never forces focus back to where you started, and it refuses to paste into secure password fields.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Why do I see a Gatekeeper prompt on macOS?</summary>
+            <div class="faq-body">
+              <p>This release is ad-hoc signed rather than notarized with a paid Apple Developer ID certificate. Drag Aftertone.app to Applications, right-click → Open (or run <code>xattr -dr com.apple.quarantine /Applications/Aftertone.app</code>) once, and macOS will remember your choice.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>What open-source components does Aftertone build on?</summary>
+            <div class="faq-body">
+              <p>Aftertone incorporates FluidVoice-derived macOS capture, paste, hotkey, and DynamicNotchKit components under <a href="licenses/FluidVoice-GPLv3.txt" target="_blank" rel="noopener">GPLv3</a>, voice activity detection via <a href="licenses/libfvad-BSD.txt" target="_blank" rel="noopener">libfvad (BSD)</a>, and optional translation support for <a href="licenses/Hy-MT3-LICENSE.txt" target="_blank" rel="noopener">Hy-MT3 1.8B (Apache 2.0)</a>. Speech model packs come directly from Telegram TinyASR, NVIDIA Parakeet/Nemotron, and FluidVoice Labs with pinned SHA-256 verification.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top">
+            <img src="assets/apple-touch-icon.png" width="28" height="28" alt="" class="brand-icon">
+            <span class="brand-name">Aftertone</span>
+          </a>
+          <p>Ultra-light offline voice dictation for macOS &amp; Android. Zero cloud, zero accounts, zero bloat.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#features">Features</a>
+          <a href="#cleanup">Cleanup engine</a>
+          <a href="#models">Model library</a>
+          <a href="#architecture">Architecture</a>
+        </div>
+        <div class="footer-col">
+          <h4>Download</h4>
+          <a href="https://github.com/ZahinTapadar/aftertone/releases/download/v0.6.0/Aftertone-0.6.0-macOS-arm64.dmg">macOS .dmg (v0.6.0)</a>
+          <a href="https://github.com/ZahinTapadar/aftertone/releases/download/v0.6.0/Aftertone-0.6.0-macOS-arm64.zip">macOS .zip (v0.6.0)</a>
+          <a href="https://github.com/ZahinTapadar/aftertone/releases/download/v0.6.0/Aftertone-0.5.0-Android-arm64.apk">Android .apk (v0.5.0)</a>
+          <a href="SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a>
+        </div>
+        <div class="footer-col">
+          <h4>Licenses</h4>
+          <a href="licenses/FluidVoice-GPLv3.txt" target="_blank" rel="noopener">FluidVoice (GPLv3)</a>
+          <a href="licenses/Hy-MT3-LICENSE.txt" target="_blank" rel="noopener">Hy-MT3 (Apache 2.0)</a>
+          <a href="licenses/libfvad-BSD.txt" target="_blank" rel="noopener">libfvad (BSD)</a>
+          <a href="https://github.com/ZahinTapadar/aftertone" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Aftertone. Built offline with Blood + WebAssembly, AppKit, and Android.</span>
+        <span>All weights downloaded directly from upstream Hugging Face revisions.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TinyASR Language Pack Modal -->
+  <div class="modal-backdrop" id="tinyModal" hidden role="dialog" aria-modal="true" aria-labelledby="tinyModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="tag tag-lime">Telegram · INT4</span>
+          <h3 id="tinyModalTitle">TinyASR Language Packs</h3>
+          <p class="modal-sub" id="tinyModalSub">38 compact packs covering 75 languages. Downloaded inside the app only when you choose.</p>
+        </div>
+        <button class="modal-close" id="tinyModalClose" type="button" aria-label="Close language pack picker">✕</button>
+      </div>
+      <div class="modal-search-wrap">
+        <input class="modal-search" id="tinySearch" type="search" placeholder="Search language or code (e.g. Bengali, bn, French, ja)…" autocomplete="off">
+      </div>
+      <div class="tiny-pack-list" id="tinyPackList"></div>
+    </div>
+  </div>
+
+  <!-- Copy Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
