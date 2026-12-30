@@ -87,13 +87,13 @@ const CLEANUP_PRESETS = {
     ],
   },
   commands: {
-    raw: "first item buy milk new line second item call alex scratch that call jordan",
-    clean: "First item: buy milk\nSecond item: call Jordan",
+    raw: "i want a list bullet point buy milk bullet point call mom",
+    clean: "I want a list.\n• Buy milk.\n• Call mom.",
     label: "Aftertone output",
     badge: "Blood WASM · Instant",
     changes: [
-      { text: "⌘ “new line” applied", cls: "is-translated" },
-      { text: "↶ “scratch that” consumed", cls: "is-removed" },
+      { text: "⌘ “bullet point” applied", cls: "is-translated" },
+      { text: "✓ Capitalized list items", cls: "is-good" },
       { text: "✓ No leaked commands", cls: "is-good" },
     ],
   },
