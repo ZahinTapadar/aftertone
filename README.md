@@ -5,7 +5,7 @@ Ultra-light offline voice dictation for **macOS** (8.2 MB native AppKit app) and
 - **Website:** https://zahintapadar.github.io/aftertone/
 - **Downloads:** https://github.com/ZahinTapadar/aftertone/releases/tag/v0.6.0
 - **macOS (v0.6.0, Apple Silicon, macOS 15+):** `Aftertone-0.6.0-macOS-arm64.dmg` (4.3 MB) / `.zip` (4.1 MB)
-- **Android (v0.5.0, ARM64, Android 13+):** `Aftertone-0.5.0-Android-arm64.apk` (9.3 MB)
+- **Android (v0.6.0, ARM64, Android 13+):** `Aftertone-0.6.0-Android-arm64.apk` (9.3 MB)
 
 ## Highlights
 - **Dynamic Notch (macOS)** — click-through overlay matching the display's camera cutout, static dots when silent, 5 live lime bars when speaking.
